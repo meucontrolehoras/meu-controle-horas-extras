@@ -117,8 +117,8 @@ function identificarDiaSemana() {
 
     const dia = data.getDay();
 
-    if (dia === 0) {
-        alert("A data selecionada é um domingo!");
+    if (dia === 0 || dia === 6)  {
+        alert("Sábado e Domingo são dias de folga!");
         return;
     }
 
@@ -167,7 +167,7 @@ function calcular() {
 
     const diaSemana = document.getElementById("diaSemana").value;
 
-    const jornadaNormal = diaSemana === "sabado" ? 240 : 480;
+    const jornadaNormal = 504;
 
 
     const entrada = document.getElementById("entrada").value;
@@ -273,11 +273,14 @@ function calcular() {
 
     // Acrescentar 2 horas extras
 
-    const saidaMaxima = fimNormal + 120;
+    const saidaMaxima = fimNormal + 60;
 
     const horasExtras = Math.max(0, horaSaidaReal - fimNormal);
 
-
+    if (horaSaidaReal > saidaMaxima){
+        resultado.textContent = "Você ultrpassou o linite de 1 hora extra!"
+        return;
+    } 
 
 
     // Transformar os minutos novamente em horário
@@ -304,7 +307,7 @@ function calcular() {
 resultado.textContent =
     "Você poderá sair até às " +
     converterHorario(saidaMaxima) +
-    ", considerando o limite de 2 horas extras." +
+    ", considerando o limite de 1 horas extras." +
     "\n\n" +
     "Você realizou " +
     formatarDuracao(horasExtras) +
